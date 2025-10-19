@@ -1,35 +1,69 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState, useRef } from 'react';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [names, setNames] = useState<string[]>([]);
+  const [winner, setWinner] = useState<string | null>(null);
+  const initialNames = useRef<string[]>([]);
+
+  const handleInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const newNames = event.target.value.split('\n').filter(name => name.trim() !== '');
+    setNames(newNames);
+    initialNames.current = newNames;
+  };
+
+  const pickWinner = () => {
+    if (names.length === 0) {
+      return;
+    }
+    const randomIndex = Math.floor(Math.random() * names.length);
+    const newWinner = names[randomIndex];
+    setWinner(newWinner);
+    setNames(names.filter((_, index) => index !== randomIndex));
+  };
+
+  const reset = () => {
+    setNames(initialNames.current);
+    setWinner(null);
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="App">
+      <header className="App-header">
+        <h1>Raffle Time!</h1>
+      </header>
+      <main>
+        <div className="container">
+          <div className="input-section">
+            <h2>Enter Names</h2>
+            <textarea
+              placeholder="Paste names here, one per line"
+              onChange={handleInput}
+              rows={10}
+            />
+            <div className="buttons">
+              <button onClick={pickWinner} disabled={names.length === 0}>
+                Pick a Winner
+              </button>
+              <button onClick={reset}>Reset</button>
+            </div>
+          </div>
+          <div className="results-section">
+            <h2>Winner</h2>
+            <div className="winner-display">
+              {winner ? <p>{winner}</p> : <p>No winner yet</p>}
+            </div>
+            <h2>Remaining Names</h2>
+            <div className="names-list">
+              {names.map((name, index) => (
+                <p key={index}>{name}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
