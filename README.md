@@ -1,3 +1,15 @@
+# Firebase Studio Code Assist Vibe coding a Raffle
+
+Started off the React template, that scaffolded a single page with a counter button and two logos.
+So the prompt was a slight variation of the base prompt by commanding to replace the epage:
+"Replace the counter page and feature with a web page which can conduct raffles from a bag of names. There's an input which takes a multi line of names from the clipboard. We need a button which randomly picks one of the names and then removes it from the list. A reset button would restore the list to its original full extent."
+
+The agent is more cautious, more developer focused and keeps the developer more in the pilot seat than a Lovable or AI Studio Builder.
+
+![Screenshot](RaffleFirebaseStudioCodeAssistVibe.png)
+
+Here is the original template / scaffold:
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
